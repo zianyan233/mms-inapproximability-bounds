@@ -1,6 +1,6 @@
 # Doubled Logarithmic and Improved Five-Agent Inapproximability Bounds for Maximin Share Allocations
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934456.svg)](https://doi.org/10.5281/zenodo.24934456)
 
 Yuanhongde Wang · December 7, 2026 · cs.GT · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
@@ -44,7 +44,7 @@ The small generated bibliography, cross-reference and bookmark files are include
 
 ## Citation and licensing
 
-Use the preprint citation in [CITATION.cff](CITATION.cff). The Zenodo DOI is pending.
+Use the preprint citation in [CITATION.cff](CITATION.cff) (Zenodo DOI: [`10.5281/zenodo.24934456`](https://doi.org/10.5281/zenodo.24934456)).
 
 - The manuscript and its sources in `paper/` are © 2026 Yuanhongde Wang and licensed under [CC BY 4.0](paper/LICENSE).
 - The verification software and accompanying software documentation are licensed under the [MIT License](LICENSE).
