@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+% Keep the archived PDF reproducible across pdfLaTeX invocations.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Doubled Logarithmic and Improved Five-Agent Inapproximability Bounds for Maximin Share Allocations},
+  pdfauthor={Yuanhongde Wang},
+  pdfsubject={Computer Science and Game Theory (cs.GT)},
+  pdfkeywords={maximin share, indivisible items, goods, chores, fair division}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\typ}{\tau}
+\raggedbottom
+
+\title{Doubled Logarithmic and Improved Five-Agent Inapproximability Bounds for Maximin Share Allocations}
+\author{Yuanhongde Wang\thanks{Generative AI assisted in preparing the manuscript and verification code.
+The accompanying Python program checks the finite certificates by exact arithmetic.
+Lean checks the scalar inequalities and limits. The partition and counting proofs are given in the text.}\\[3pt]
+\small ORCID \href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge1026$ we construct an additive instance with two valuation types and $4n$ goods in which every allocation gives some agent at most $1-1/(48\log_2 n)$ of her maximin share. A separate chores instance forces a cost of at least $1+1/(48\log_2 n)$ times some agent's share. This doubles the explicit logarithmic coefficient of Feige and Grinberg. On their base partitions, a perturbation of the item values makes three additional bundles exclude one type while its effect on the bottom level decays exponentially with depth. For five agents we give two 18-item instances with exact optimal simultaneous ratios of $67/68$ for goods and $74/73$ for chores. The goods shortfall improves the five-agent bound of Feige, Sapir, and Tauber by a factor of $115/34$. Explicit allocations and an exhaustive integer test certify both finite optima.
+\end{abstract}
+
+\section{Benchmarks and results}
+
+Let $M$ be a finite set of indivisible items, and let $\A_n(M)$ denote its ordered partitions into $n$ bundles, allowing empty bundles. Each agent $i$ has a nonnegative additive value $v_i$ for goods or cost $c_i$ for chores. In the positive-cost convention, the two individual maximin share (MMS) benchmarks are
+\[
+ \mu_i^g=\max_{P\in\A_n(M)}\min_j v_i(P_j),
+ \qquad
+ \mu_i^c=\min_{P\in\A_n(M)}\max_j c_i(P_j).
+\]
+For an instance $I$ with positive shares, its optimal simultaneous ratio is
+\[
+ \alpha(I)=\max_{A\in\A_n(M)}\min_i \frac{v_i(A_i)}{\mu_i^g},
+ \qquad\text{or}\qquad
+ \beta(I)=\min_{A\in\A_n(M)}\max_i \frac{c_i(A_i)}{\mu_i^c},
+\]
+respectively. A goods example gives an upper bound on $\inf_I\alpha(I)$ and a chores example gives a lower bound on $\sup_I\beta(I)$ for the same number of agents. Throughout, $\log$ denotes $\log_2$.
+
+\begin{theorem}\label{thm:large}
+For every integer $n\ge1026$ there are two-type additive instances $I_g$ and $I_c$, each with $n$ agents and exactly $4n$ items, such that
+\[
+  \alpha(I_g)\le 1-\frac{1}{48\log n},
+  \qquad \beta(I_c)\ge 1+\frac{1}{48\log n}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:five}
+There are two-type instances of five agents and eighteen items with
+$\alpha(I_g)=67/68$ and $\beta(I_c)=74/73$, respectively.
+\end{theorem}
+
+Feige and Grinberg obtained the two inequalities of Theorem~\ref{thm:large} with $96$ in place of $48$ \cite[Sec.~3]{FG}. We use their integer base weights and their classification of equal-weight partitions. We change the deficits subtracted from goods values or added to chore costs. The decisive count is the number of bundles in either base partition that would give the wrong type a loss of at least a prescribed size. Three bundles at the first transition suffice to put that count strictly above the larger type population, including when dummy items are needed.
+
+For five agents the polynomial construction of Feige, Sapir, and Tauber gives a goods shortfall of $1/230$ \cite[Theorem~14]{FST}. Theorem~\ref{thm:five} increases this to $1/68$ on the same row and column support. Its quantifier over allocations includes all ways to split the rows and columns. The distinction between a fixed agent count and a guarantee uniform over all counts matters here. For example, the four-agent instances of Ezra and Garbuz already yield universal bounds of $20/21$ for goods and $31/30$ for chores \cite[Theorems~2 and~4]{EG}.
+
+\section{Two partitions at constant base weight}\label{sec:base}
+
+Fix $n\ge1026$. Following Feige and Grinberg \cite[Secs.~2.1 and~3.2]{FG}, write
+\[
+ b=\left\lfloor\frac{n+2}{4}\right\rfloor,\qquad
+ n_*=4b-2,\qquad \Delta=n-n_*\in\{0,1,2,3\}.
+\]
+Let $\ell=\lceil\log b\rceil$, $L=2^{\ell-1}$, $s=b-L$, and $W=24\ell+17$.
+Thus $1\le s\le L$. At each level $0\le k\le\ell$, take $h_k$ triples of each of two families, $AAA$ and $SSL'$. The prime distinguishes the large item $L'$ from the integer $L$. Of the $h_k$ triples of the family remaining after the preceding level has been served, $r_k$ continue to the next level. Their counts are
+\[
+\begin{array}{c|ccc}
+ k & 0\le k<\ell-1 & \ell-1 & \ell\\ \hline
+ h_k & 2^k & L & 2s\\
+ r_k & 2^k & s & 0 .
+\end{array}
+\]
+The grouping into triples describes the inventory. Each letter is an individually allocable item. The three main item weights at level $k$ are $8k+3$ for $A$, $8k+2$ for $S$, and $8k+5$ for $L'$. The remaining inventory is as follows.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Item & Multiplicity & Base weight $w$\\
+\midrule
+Top filler & $1$ & $W-9$\\
+Intermediate filler at $k$ & $3r_k$ & $W-9-8(3k+2)$\\
+Bottom filler at $k$ & $h_k-r_k$ & $W-9-24k$\\
+Dummy & $\Delta$ & $W$\\
+Padding item & $3\Delta$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $b-1$ continuing triples in total in the remaining family and $b$ bottom fillers, since $\sum_k r_k=L-1+s$ and $\sum_k(h_k-r_k)=L-s+2s$. This gives $n_*$ ordinary fillers and $6\sum_k h_k=3n_*$ main items, hence $4n$ items after padding.
+
+\begin{lemma}[Base partitions, after Feige and Grinberg]\label{lem:rigid}
+There are two partitions $P_0,P_1$ into bundles of base weight $W$, distinguished by the family taken by the top filler. These are all such partitions up to the order of bundles, permutations of identical items, and the placement of padding items.
+\end{lemma}
+\begin{proof}
+Put the top filler with $AAA$ at level zero in $P_0$ and with $SSL'$ there in $P_1$. At level $k$ the $h_k$ triples still available all belong to the other family than the one just used. Give one such triple to each bottom filler at $k$. Put one of the remaining $3r_k$ main items with each intermediate filler at $k$ and take two further items from level $k+1$. An $A$ takes $AA$, an $S$ takes $SL'$, and an $L'$ takes $SS$. In either family, each continuing triple consumes two whole triples' worth of that family at level $k+1$. Since $2r_k=h_{k+1}$ for $k<\ell$, this leaves the other family at the next level. The indicated weights sum to $W$ in each bundle. Adding one dummy bundle per dummy and distributing the padding completes the construction. In particular $w(M)=nW$.
+
+Conversely, remove the padding from any equal-weight partition. A dummy uses all $W$ units of its bundle. In each of the $n_*$ remaining bundles the ordinary fillers contribute $0$ modulo $8$, while $W\equiv1\pmod 8$. No sum of at most two offsets from $\{2,3,5\}$ is $1$ modulo $8$. Exactly $3n_*$ main items are available, so each bundle takes three. They weigh at most $24\ell+15<W$, requiring a filler in every bundle. The counts now give exactly one filler per bundle. The three offsets must sum to nine, forcing one of the two triple families.
+
+The top filler requires level sum zero, fixing the family left there. Suppose all lower levels have been used and $h_k$ triples of a single family remain at $k$. A bottom filler at $k$ requires level sum $3k$ and must use three level-$k$ items. Each intermediate filler there requires level sum $3k+2$, so it needs at least one level-$k$ item. The bottom fillers leave exactly $3r_k$ such items for the $3r_k$ intermediate fillers. Each therefore takes one, and its other two levels must both equal $k+1$. The offset rule forces the indicated pair in each case. This proves the induction through the partially filled penultimate level and the final bottom level.
+\end{proof}
+
+\section{Level-dependent deficits}\label{sec:deficits}
+
+The two types differ in which family of main items carries a deficit at each level. For $u\in\mathbb R$ put $u^+=\max(u,0)$. Choose
+\begin{equation}\label{eq:parameters}
+ \eps=\frac{12}{2^\ell},\qquad T=1+\eps,\qquad g=1-\eps,
+ \qquad x_0=\frac13,\qquad
+ x_k=\frac{(-1)^k}{3}+2^{1-k}\quad(1\le k\le\ell).
+\end{equation}
+For type $\typ\in\{0,1\}$, call the family available to the bottom and intermediate fillers at $k$ in $P_\typ$ its remaining family. Its items have deficit $x_k^+$ for that type. Items of the other family have deficit $(-x_k)^+$. Opposite types interchange the two families at every level.
+
+In a bundle of $P_\typ$, give the filler deficit $T$ minus the middle entry in the table below. This entry sums the owner's main-item deficits. It depends only on the filler class, so the two types assign the filler the same deficit. Give padding items deficit zero. The final column is the total deficit of type $1-\typ$ minus that of type $\typ$ on this same bundle.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Filler & Owner's main-item deficit & Difference\\
+\midrule
+Top & $3(-x_0)^+$ & $3x_0$\\
+Intermediate at $k$ & $x_k^+ +2(-x_{k+1})^+$ & $2x_{k+1}-x_k$\\
+Bottom at $k$ & $3x_k^+$ & $-3x_k$\\
+Dummy & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the two children of an intermediate filler belong to the remaining family at $k$ and the opposite of the remaining family at $k+1$. The formula for the difference follows from $u^+-(-u)^+=u$.
+
+\begin{lemma}\label{lem:deficit}
+Every item deficit $d_\typ(e)$ lies in $[0,T]$. Under the additive profiles
+\[
+      v_\typ(e)=2w(e)-d_\typ(e),\qquad
+      c_\typ(e)=2w(e)+d_\typ(e),
+\]
+every type has goods share $\mu_g=2W-T$ and chores share $\mu_c=2W+T$.
+\end{lemma}
+\begin{proof}
+For intermediate fillers at $k=0,1$ the owner's main-item deficits are $1/3,2/3$, respectively. For even $k\ge2$ the sum is $1$ and for odd $k\ge3$ it is zero, by substitution in~\eqref{eq:parameters}. Bottom fillers occur only at $k\ge\ell-1$, where $3x_k^+\le 1+3\cdot2^{1-k}\le T$. The top and dummy main-item sums vanish. Thus all filler deficits are nonnegative. Every item occurs in its type's partition in a bundle of total deficit $T$, proving the upper bound. We have $\ell\ge9$, so $T<2$. Every positive base weight is at least two. Both profiles are therefore nonnegative, and a common scaling makes them integral if desired.
+
+For either sign, all bundles of $P_\typ$ have the claimed share for type $\typ$. The same number is the total value or cost divided by $n$. The minimum of any partition is at most its average and its maximum is at least its average, proving equality in both MMS formulas.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+In each $P_\typ$, precisely $2b+2$ bundles have other-type deficit at least $T+g$.
+\end{lemma}
+\begin{proof}
+First use the unperturbed sequence $x_k^0=(-1)^k/3$ in the difference column of the table. All $n_*$ non-dummy differences are $+1$ or $-1$. The sum of differences is zero. Indeed the families have the same number $3h_k$ of main items at each level, and swapping their two deficits preserves the total. Common filler deficits cancel. Thus exactly $n_*/2$ differences are positive.
+
+Replacing $x^0$ by $x$ adds $1$ to $x_1$ while leaving $x_0$ fixed. This changes the difference $2x_1-x_0$ from $-1$ to $+1$ in all three level-zero intermediate bundles. For $k\ge1$ the perturbation in $2x_{k+1}-x_k$ is zero, since $2\cdot2^{-k}=2^{1-k}$. The top is unchanged. Each bottom difference decreases by $3\cdot2^{1-k}\le\eps$. Thus each old positive difference is at least $g$, the three new ones equal one, and every other difference is negative or zero. The number at least $g$ is $n_*/2+3=2b+2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Give type zero to $\lfloor n/2\rfloor$ agents and type one to the others. In a partition whose base weights differ, integrality and the average $W$ force one bundle of weight at most $W-1$ and another of weight at least $W+1$. The first has value at most $2(W-1)=\mu_g-g$ for either goods recipient type. The second costs at least $2(W+1)=\mu_c+g$ for either chore recipient type. Both identities use $T+g=2$.
+
+If all base weights are equal, Lemma~\ref{lem:rigid} gives $P_\typ$ for some $\typ$. Since $n\le4b+1$, there are at most $2b+1$ agents of that type. By Lemma~\ref{lem:three} at least one of its $2b+2$ indicated bundles goes to the other type. Its deficit is at least $T+g$, which gives the same goods and chores bounds. Hence the two certified relative gaps are
+\begin{equation}\label{eq:gaps}
+ G_\ell=\frac{g}{\mu_g}=\frac{1-\eps}{48\ell+33-\eps},
+ \qquad
+ C_\ell=\frac{g}{\mu_c}=\frac{1-\eps}{48\ell+35+\eps}.
+\end{equation}
+Here $b\ge257$ implies $\ell\ge9$, and $b\ge2^{\ell-1}+1$ gives $n\ge2^{\ell+1}+2$. For all $\ell\ge9$,
+\begin{equation}\label{eq:induction}
+ 12\bigl(48(\ell+1)+1\bigr)\le13\cdot2^\ell.
+\end{equation}
+At $\ell=9$ this reads $5772\le6656$. At the next depth the left side increases by $576$, at most its current value, and the right side doubles. Dividing~\eqref{eq:induction} by $2^\ell$ and rearranging gives
+\[
+ 48(\ell+1)(1-\eps)\ge48\ell+35+\eps.
+\]
+Consequently $G_\ell\ge C_\ell\ge 1/[48(\ell+1)]\ge 1/(48\log n)$, as required.
+\end{proof}
+
+At the same depth the previous certificates are $1/(96\ell+65)$ and $1/(96\ell+71)$, coming from shares $4W-3$ and $4W+3$ and a one-unit obstruction \cite[Secs.~2--3]{FG}. Both gaps in~\eqref{eq:gaps} strictly improve their counterparts for every $\ell\ge9$, since even $48(\ell+1)$ is smaller than either old denominator. Dividing numerator and denominator by $\ell$ in the ratios of new to old gives
+\[
+ \lim_{\ell\to\infty}(96\ell+65)G_\ell
+ =\lim_{\ell\to\infty}(96\ell+71)C_\ell=2.
+\]
+At $n=1026$, for example, $W=233$, $T=131/128$ and $g=125/128$. The two relative gaps there are $125/59517$ and $125/59779$.
+
+\subsection{A ceiling for the counting argument}
+
+The following limitation concerns balanced type populations on the even subsequence $n=4b-2$ with no dummies. It explains the coefficient attained by this choice of deficits.
+\begin{proposition}\label{prop:ceiling}
+On these base weights, consider profiles $Qw-d_\typ$ or $Qw+d_\typ$ with nonnegative deficits summing to $T$ in every bundle of $P_\typ$. Suppose a certificate for loss $g>0$ uses $Q-T\ge g$ for a unit base imbalance and, on each base partition, forces a recipient of the other type to take a bundle of deficit at least $T+g$ by counting. Then $Q/g\ge2+4/(n-2)$. For either sign the limit superior of the certified relative gap multiplied by $\log n$ is at most $1/48$.
+\end{proposition}
+\begin{proof}
+At least $n/2+1$ bundles on each partition must meet the threshold. Otherwise $n/2$ other-type agents can all take bundles below it and the owner-type agents can take the rest. The other type has total deficit $nT$, as seen from its own partition. Nonnegativity gives $nT\ge(n/2+1)(T+g)$, hence $T/g\ge(n+2)/(n-2)$, and $Q/g\ge1+T/g$ gives the claim. The smaller share satisfies
+\[
+  \frac{QW-T}{g}\ge \frac{Q}{g}(W-1)+1 .
+\]
+Since $\ell+1\le\log n\le\ell+2$ on this subsequence, $W/\log n\to24$. Taking reciprocals gives the asserted ceiling for both $g/(QW-T)$ and $g/(QW+T)$. Equation~\eqref{eq:gaps} attains it in the limit.
+\end{proof}
+
+\section{An exhaustive certificate on eighteen items}\label{sec:five}
+
+Use two row agents ($R$) and three column agents ($C$). Each letter in Table~\ref{tab:five} denotes an item class. A string such as $AAAB$ means three distinct copies of $A$ and one copy of $B$. We use the row and column support from \cite[Sec.~3]{FST}, with the following values and costs.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & $A$ & $B$ & $C$ & $D$ & $E$ & $F$ & $G$ & $H$\\
+\midrule
+Multiplicity & 3&1&3&3&3&1&3&1\\
+Goods $R$ &24&64&42&92&2&18&18&64\\
+Goods $C$ &23&65&40&92&2&16&21&65\\
+Chores $R$ &96&223&151&353&7&72&72&223\\
+Chores $C$ &84&224&147&350&21&70&77&224\\
+\bottomrule
+\end{tabular}
+\caption{Two separate five-agent instances on the same inventory.}\label{tab:five}
+\end{table}
+
+In both instances the individual share is witnessed by
+\[
+ \begin{array}{c|ccccc}
+ R & AAAB & CDE & CDE & CDE & FGGGH\\
+ C & CCCF & ADG & ADG & ADG & BEEEH .
+ \end{array}
+\]
+Each row uses the entire inventory. All five bundles have goods value $136$ or chore cost $511$ in the indicated owner's profile. As in Lemma~\ref{lem:deficit}, the average proves that these are the exact shares.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+Orient the score of a bundle as $v_i$ for goods and $-c_i$ for chores, so that larger is better in either instance. Write $s_i(j)$ for the score of an item of class $j$, $m_j$ for its multiplicity, and
+\[
+ U=\sum_{j=0}^7 m_j\max\{s_R(j),s_C(j)\}.
+\]
+For any allocation the sum of the five assigned scores is at most $U$. If each score is at least $t$, each must therefore lie in $[t,U-4t]$. For each type enumerate the bundles in this interval, encoding a count vector $z$ by
+\[
+  E(z)=\sum_{j=0}^7 16^j z_j,\qquad 0\le z_j\le m_j .
+\]
+Let $S_R,S_C$ be the two sets of codes and write $F_*=E(m)$. Adding five bundle codes produces no carries because each digit sum is at most $5\cdot3=15$. Thus five bundles partition the inventory exactly when their codes sum to $F_*$. This holds also for candidate bundles that individually fit but may overlap. In particular, a target is feasible precisely when there are $p\in S_R+S_R$ and $q\in S_C$ with
+\begin{equation}\label{eq:test}
+ F_*-p-q\ \in\ S_C+S_C .
+\end{equation}
+The sumsets include pairs with repetition. Every successful equality specifies five legal bundles, since copies of each class can be assigned to realize their counts.
+
+There are $4^5 2^3=8192$ count vectors. Table~\ref{tab:counts} gives the full enumeration at the first excluded integer score. To reproduce one row, loop over the eight coordinates $0,\ldots,m_j$, insert each qualifying code in the relevant type sets, form both pairwise sumsets, and test~\eqref{eq:test} for every $(p,q)$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrc}
+\toprule
+ & $t$ & $U-4t$ & $|S_R|$ & $|S_C|$ & $|S_R+S_R|$ & $|S_C+S_C|$ & Match\\
+\midrule
+Goods & 135 & 151 & 150 & 150 & 3708 & 3723 & No\\
+Chores & $-517$ & $-428$ & 174 & 168 & 4301 & 4312 & No\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustion of the two-row, three-column inventory equation.}\label{tab:counts}
+\end{table}
+
+For attainability assign the five bundles in the following order.
+\[
+\begin{array}{l|cc|ccc}
+ &R&R&C&C&C\\ \hline
+ \text{Goods}  & CD & FGGGH & CDE & AAABE & CDE\\
+ \text{Chores} & CD & FGGGH & CD & AAABEE & CDE
+\end{array}
+\]
+The goods values are $(134,136,134,136,134)$, and the chore costs are $(504,511,497,518,518)$. All scores are integers. The empty tests therefore prove that the optimal minimum goods value is $134$ and the optimal maximum chore cost is $518$. Dividing by the corresponding shares yields $134/136=67/68$ and $518/511=74/73$.
+\end{proof}
+
+\paragraph{Five-agent benchmarks.}
+At five agents the denominator in \cite[Theorem~14]{FST} is $5^2(5-2)^2+5=230$. Thus $67/68<229/230$ and the gain in shortfall is $(1/68)/(1/230)=115/34$.
+
+A separate chores comparison follows by reversing the perturbation in their goods construction \cite[Sec.~3, Proposition~13]{FST}. For five agents the base weights $w_0$ in our letter order are $(15,1,12,21,13,10,10,6)$. The goods values are $5w_0+\rho_i$, where $\rho_R$ subtracts one on classes $F,G$, $\rho_C$ subtracts one on $B,E$, and both add four on $H$. For costs $5w_0-\rho_i$ every entry is nonnegative and the same witness bundles cost $230$. The average again proves the share. A bundle of base weight at least $47$ costs at least $235-4=231$. Otherwise the total base weight $5\cdot46$ forces all five bundles to have weight $46$. On each, cost is then $460$ minus goods value. The goods obstruction gives cost at least $231$ to some recipient. This derives a chores excess of $1/230$ from the older instance, against which $1/73$ improves by a factor of $230/73$.
+
+\section{Verification and open questions}
+
+The accompanying \texttt{scripts/verify.py} checks both share partitions, the displayed allocations, the two excluded score intervals, and the older five-agent comparison using integers. It also constructs the large instances using exact rational deficits on 176 inventories. These include $1026\le n\le1089$, all four dummy counts, and full and partial levels through depth $50$. The program represents repeated items by multiplicities. Lemmas~\ref{lem:rigid}--\ref{lem:three} and inequality~\eqref{eq:induction} prove the bound for all $n\ge1026$. The Lean file checks~\eqref{eq:induction}, the level bounds and limits, and the five-agent ratio comparisons.
+
+The optimal coefficient of a logarithmic impossibility bound for general additive instances remains open, as does the possibility of a larger asymptotic order of loss. Proposition~\ref{prop:ceiling} identifies a limitation specific to these base weights and the stated counting proof. At five agents the infimum of $\alpha(I)$ and supremum of $\beta(I)$ over all instances also remain open. Exploratory searches around the known three-agent nine-good and four-agent eleven-item examples yielded no stronger bounds. The three-agent benchmarks are $39/40$ for goods and $44/43$ for chores \cite{FST}. In the goods search, each of the three witnesses had a choice of three bundles for a tenth item, giving $27$ placements. The search used target $39$ and integer values within two units of the rounded $39/40$-scaled table. The four-agent search examined nearby ordered profiles and a row and column support. These local observations give no global bound.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

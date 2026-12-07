@@ -1,0 +1,6 @@
+'MmsInapproximability.depth_inequality' depends on axioms: [propext, Quot.sound]
+'MmsInapproximability.level_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MmsInapproximability.binary_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MmsInapproximability.improves_old_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MmsInapproximability.asymptotic_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MmsInapproximability.five_agent_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]

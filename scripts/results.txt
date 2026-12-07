@@ -1,0 +1,7 @@
+A five-agent goods: MMS 136, optimum 134, ratio 67/68
+  excluded score 135: bundle and pair counts (150, 150, 3708, 3723), intersection empty
+A five-agent chores: MMS 511, optimum 518, ratio 74/73
+  excluded score -517: bundle and pair counts (174, 168, 4301, 4312), intersection empty
+A large n: 176 inventories, both partitions and all deficits checked
+A n=1026: ell=9, W=233, T=131/128, loss=125/128, goods MMS=59517/128, chores MMS=59779/128
+A coefficient: 1/96 -> 1/48 for goods and chores; factor 2

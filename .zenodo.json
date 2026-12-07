@@ -1,0 +1,14 @@
+{
+  "title": "Doubled Logarithmic and Improved Five-Agent Inapproximability Bounds for Maximin Share Allocations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "For every n ≥ 1026, two-type additive instances with 4n items force a relative goods shortfall or chores excess of at least 1/(48 log₂ n). Separate five-agent, 18-item instances have exact optimal simultaneous ratios of 67/68 for goods and 74/73 for chores. The preprint includes exhaustive finite certificates, a proof for all n in the stated range, and companion Python and Lean code. The manuscript is licensed under CC BY 4.0 and the verification code under the MIT License.",
+  "license": "cc-by-4.0",
+  "keywords": ["maximin share", "fair division", "indivisible goods", "indivisible chores", "cs.GT"]
+}

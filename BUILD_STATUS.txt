@@ -1,0 +1,47 @@
+Local release verification                                              2026-12-07
+Doubled Logarithmic and Improved Five-Agent Inapproximability Bounds for Maximin Share Allocations
+Yuanhongde Wang | ORCID 0009-0002-0915-1481
+
+MANUSCRIPT    PASS
+  In a fresh copy of the release files, from paper/:
+    pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  All four invocations exited 0. All three pdfLaTeX transcripts and the BibTeX
+  log were checked: 0 errors, 0 warnings, 0 undefined references or citations,
+  0 overfull boxes and 0 underfull boxes. The 7-page PDF, bibliography, labels
+  and bookmarks matched the archived copies byte for byte.
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian).
+
+LEAN          PASS
+  From the release root:
+    PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/MmsInapproximability.lean
+  Exit 0. No warnings, admissions or new axioms. The six public theorems'
+  dependencies have union [propext, Classical.choice, Quot.sound].
+  The complete output matches lean/verification.log. The existing external
+  environment was mounted read-only for the run.
+  Lean 4.33.1, Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
+  Scope: induction at every depth >= 9, level and binary-logarithm bounds,
+  strict depthwise improvements, both limiting ratios, five-agent arithmetic.
+
+PYTHON        PASS
+  In Bash, with pipefail enabled:
+    OPENBLAS_NUM_THREADS=1 python3 -B scripts/verify.py | diff -u scripts/results.txt -
+  Python 3.12.3, standard library only. Both commands exited 0, diff empty.
+  Both five-agent share partitions and attaining allocations verified.
+  At goods threshold 135 and signed chores threshold -517 the exhaustive
+  inventory tests found no assignment. The exact optima are 134/136 and 518/511.
+  A separate check using recursion over remaining inventories agreed at all
+  four thresholds (134, 135, -518, -517).
+  Both partitions and deficit counts verified on 176 large inventories.
+  These are finite checks. The paper proves rigidity and the allocation
+  obstruction for every n >= 1026.
+
+METADATA      PASS
+  CITATION.cff validated against the CFF 1.2.0 schema. The Zenodo JSON
+  parses with publication/preprint type, cc-by-4.0 license and author ORCID.
+  Root license: MIT. Manuscript license: CC BY 4.0.
+  Zenodo DOI pending. Author correspondence is a local draft.
+
+SHA-256
+  33d3372c7cc0cef4307a16fc7c384415a1fd90f469d1ef1f492ff3bb6fe6e27a  paper/main.pdf
+  1759ae2837523f2f87be7957fab6f027f8674095bbcb0d843a14a8b096fd0125  scripts/results.txt
+  95af2898681b5b3b6ea860d2b3a8b92fdb340c751db32cff6c1ea33e11a23401  lean/verification.log
