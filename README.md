@@ -4,7 +4,9 @@
 
 Yuanhongde Wang · December 7, 2026 · cs.GT · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Build status](BUILD_STATUS.txt)
+[Read the paper](paper/main.pdf) · [End-to-end Lean 4 audit](lean/END_TO_END_AUDIT.md) · [Lean 4 proof](lean/EndToEnd.lean) · [TeX source](paper/main.tex) · [Build status](BUILD_STATUS.txt)
+
+> **End-to-End Lean 4.33.1 + Mathlib Verification:** [EndToEnd.lean](lean/EndToEnd.lean) (`2,342` lines, `148` axiom-checked theorems) formalizes additive valuations, complete allocations, and `goodsMMS`/`choresMMS`, proving **all 6 numbered results** (Theorem 1 for all $n \ge 1026$, Theorem 2 exact 5-agent ratios $67/68$ and $74/73$, Lemmas 3–5, and Proposition 6) with `-DwarningAsError=true`, zero `sorry`, and standard axioms only. See [END_TO_END_AUDIT.md](lean/END_TO_END_AUDIT.md) and [end_to_end_verification.log](lean/end_to_end_verification.log).
 
 For every $n\ge1026$, two-type additive instances with exactly $4n$ items force some agent to receive at most $1-1/(48\log_2 n)$ of her goods MMS, or, in a separate instance, to incur at least $1+1/(48\log_2 n)$ times her chores MMS. This doubles the prior explicit coefficient. Its optimal value over all additive constructions remains open. [Feige and Grinberg, §3](https://arxiv.org/html/2612.06238v1#S3)
 
@@ -29,10 +31,11 @@ An empty diff confirms the recorded output. The verifier checks the allocations 
 Use Lean 4.33.1 with Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The command below uses the prebuilt environment for this repository. On another machine, substitute the path of an equivalent Mathlib project after `--dir`.
 
 ```bash
+PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean -DwarningAsError=true lean/EndToEnd.lean
 PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/MmsInapproximability.lean
 ```
 
-The Lean file proves the induction from depth nine, both finite-depth comparisons, the binary-logarithm bound given the integer depth estimate, convergence of both improvement factors to two, and the five-agent arithmetic. The log lists each public theorem's axiom dependencies. [Lean source](lean/MmsInapproximability.lean) · [Verification log](lean/verification.log)
+The standalone [end-to-end formalization](lean/EndToEnd.lean) (`2,342` lines, `148` theorems) proves all numbered results from raw additive valuations and complete allocations (see [audit](lean/END_TO_END_AUDIT.md) and [verification log](lean/end_to_end_verification.log)); the earlier algebraic certificate file [MmsInapproximability.lean](lean/MmsInapproximability.lean) and [log](lean/verification.log) verify scalar depth and five-agent arithmetic.
 
 Rebuild the manuscript with pdfLaTeX and BibTeX.
 
